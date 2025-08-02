@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ботаническая станция</title>
+  <style>
+ /* Обновлённые CSS-переменные с природной палитрой */
+:root {
+  --primary-dark: #1B5E20;       /* Глубокий зелёный (листья) */
+  --primary: #2E7D32;            /* Основной зелёный */
+  --primary-light: #81C784;      /* Светлый зелёный */
+  --accent: #6bb83f;             /* Тёплый акцент (цветы) */
+  --accent-light: #8BC34A;       /* Светлый акцент */
+  --background: #F1F8E9;         /* Основной фон */
+  --card-bg: #E8F5E9;            /* Фон карточек */
+  --text-dark: #1B5E20;          /* Тёмный текст */
+  --text-medium: #33691E;        /* Основной текст */
+  --text-light: #689F38;         /* Светлый текст */
+  --white: #FFFFFF;
+  --shadow: 0 6px 18px rgba(27, 94, 32, 0.1);
+  --card-shadow: 0 4px 12px rgba(46, 125, 50, 0.15);
+  --border-radius: 16px;
+  --button-radius: 24px;
+  --transition: all 0.3s ease;
+}
+
+/* Базовые стили */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-size: 16px;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  line-height: 1.7;
+  background: linear-gradient(135deg, var(--background) 0%, #E8F5E9 100%);
+  color: var(--text-medium);
+  overflow-x: hidden;
+  padding-top: 60px;
+  -webkit-text-size-adjust: 100%;
+}
+
+/* Основная сетка */
+.main-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  width: 100%;
+  padding: 0 1rem;
+}
+
+/* Навигация */
+#top-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  background: rgba(255, 255, 255, 0.98);
+  backdrop-filter: blur(6px);
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+  border-bottom: 1px solid rgba(129, 199, 132, 0.3);
+}
+
+.nav-container {
+  display: flex;
+  justify-content: space-around;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0.7rem 1rem;
+}
+
+#top-nav a {
+  color: var(--primary-dark);
+  text-decoration: none;
+  padding: 0.6rem 1.2rem;
+  border-radius: var(--button-radius);
+  transition: var(--transition);
+  font-weight: 600;
+  font-size: 0.95rem;
+  white-space: nowrap;
+}
+
+#top-nav a:hover {
+  background-color: var(--primary-light);
+  color: var(--white);
+}
+
+/* Герой-секция */
+#hero {
+  width: 100%;
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 1.5rem;
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  border: 1px solid rgba(129, 199, 132, 0.2);
+}
+
+#hero.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+#hero h1 {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  color: var(--primary-dark);
+  font-size: 2.2rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+}
+
+/* Галерея растений */
+.plant-gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+  width: 100%;
+}
+
+.plant-card {
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  overflow: hidden;
+  box-shadow: var(--card-shadow);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  border: 1px solid rgba(129, 199, 132, 0.3);
+}
+
+.plant-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 20px rgba(46, 125, 50, 0.2);
+}
+
+.plant-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: var(--accent);
+}
+
+.plant-card img {
+  width: 100%;
+  height: 180px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.plant-card:hover img {
+  transform: scale(1.03);
+}
+
+/* Стили для кнопок в карточках */
+.plant-card button {
+  border: none;
+  background-color: var(--accent);
+  color: white;
+  font-size: 1rem;
+  padding: 0.8rem;
+  cursor: pointer;
+  transition: var(--transition);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  width: 100%;
+  border-radius: var(--button-radius);
+  margin: 4px 0;
+}
+
+.plant-card button:first-child {
+  margin-top: 0;
+}
+
+.plant-card button:hover {
+  background-color: var(--accent-light);
+  transform: translateY(-2px);
+}
+
+.plant-card button.test-button {
+  background-color: var(--primary);
+  margin-top: 8px;
+  border-radius: var(--button-radius);
+  font-size: 0.9rem;
+  padding: 0.7rem;
+}
+
+.plant-card button.test-button:hover {
+  background-color: var(--primary-dark);
+}
+
+/* Блоки с растениями */
+.plant-block {
+  width: 100%;
+  max-width: 960px;
+  margin: 1.5rem auto;
+  padding: 2rem;
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  border: 1px solid rgba(129, 199, 132, 0.2);
+}
+
+.plant-block.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.plant-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.plant-block img {
+  flex: 1 1 300px;
+  max-width: 100%;
+  height: auto;
+  border-radius: var(--border-radius);
+  box-shadow: var(--card-shadow);
+  object-fit: cover;
+  transition: var(--transition);
+  border: 1px solid rgba(129, 199, 132, 0.3);
+}
+
+.plant-block img:hover {
+  transform: scale(1.02);
+}
+
+.plant-info {
+  flex: 1 1 300px;
+}
+
+.plant-info h2 {
+  color: var(--primary-dark);
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+.plant-info p {
+  margin-bottom: 1rem;
+  color: #444;
+}
+
+.plant-info h3 {
+  color: var(--primary);
+  margin: 1.5rem 0 0.8rem;
+  font-size: 1.3rem;
+}
+
+.plant-info ul {
+  list-style-type: none;
+  margin-bottom: 1.5rem;
+  padding-left: 2rem;
+}
+
+.plant-block ul {
+  padding-left: 2rem;
+}
+
+.plant-info li {
+  margin-bottom: 0.5rem;
+  padding-left: 1.5rem;
+  position: relative;
+  color: #555;
+}
+
+.plant-info li::before {
+  content: "🌿";
+  position: absolute;
+  left: 0;
+}
+
+/* Тест */
+.quiz-block {
+  width: 100%;
+  max-width: 960px;
+  margin: 1.5rem auto;
+  padding: 2rem;
+  background: var(--white);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  border: 1px solid rgba(129, 199, 132, 0.2);
+}
+
+.quiz-block h2 {
+  color: var(--primary-dark);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.quiz-page {
+  display: none;
+}
+
+.quiz-page.active {
+  display: block;
+}
+
+.question {
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  border-radius: var(--border-radius);
+  background: rgba(129, 199, 132, 0.05);
+  border: 1px solid rgba(129, 199, 132, 0.1);
+}
+
+.question p {
+  font-weight: 600;
+  margin-bottom: 0.8rem;
+  color: var(--primary-dark);
+}
+
+label {
+  display: block;
+  padding: 0.8rem;
+  margin-bottom: 0.5rem;
+  border-radius: 8px;
+  transition: var(--transition);
+  cursor: pointer;
+  background: rgba(255, 255, 255, 0.7);
+  border: 1px solid rgba(129, 199, 132, 0.2);
+}
+
+label:hover {
+  background-color: rgba(129, 199, 132, 0.1);
+}
+
+input[type="radio"] {
+  margin-right: 10px;
+}
+
+/* Кнопки */
+button {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--button-radius);
+  cursor: pointer;
+  font-size: 1rem;
+  transition: var(--transition);
+  font-weight: 600;
+  -webkit-tap-highlight-color: transparent;
+}
+
+button:hover {
+  background-color: var(--accent-light);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 8px rgba(107, 184, 63, 0.3);
+}
+
+/* Стили для кнопок навигации в тесте */
+.quiz-navigation {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 1.5rem;
+  gap: 12px;
+}
+
+.nav-button {
+  background-color: var(--accent);
+  color: white;
+  border: none;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--button-radius) !important;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: var(--transition);
+  font-weight: 600;
+  margin: 0 !important;
+  flex: 1;
+  text-align: center;
+}
+
+.nav-button:hover {
+  background-color: var(--accent-light);
+  transform: translateY(-2px);
+}
+
+.check-page {
+  background-color: var(--primary-light) !important;
+}
+
+.check-page:hover {
+  background-color: var(--primary) !important;
+}
+
+.prev-page {
+  order: 1;
+}
+
+.check-page {
+  order: 2;
+}
+
+.next-page {
+  order: 3;
+}
+
+/* Анимации */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animated {
+  animation: fadeIn 0.8s ease forwards;
+}
+
+/* Стили для теста */
+.page-indicator {
+  text-align: center;
+  margin: 1.5rem 0;
+}
+
+.dot {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: #BDBDBD;
+  margin: 0 8px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.dot.active {
+  background: var(--primary);
+  transform: scale(1.2);
+}
+
+.correct-answer {
+  background-color: #C8E6C9 !important;
+  border-color: var(--primary) !important;
+}
+
+.incorrect-answer {
+  background-color: #FFEBEE !important;
+  border-color: #EF5350 !important;
+}
+
+.result-chart {
+  height: 20px;
+  background: #E0E0E0;
+  border-radius: 10px;
+  margin: 1rem 0;
+  overflow: hidden;
+}
+
+.chart-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--primary-light), var(--primary));
+  transition: width 0.5s ease;
+}
+
+.page-transition-loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--primary));
+  z-index: 9999;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: pageLoad 0.8s ease-in-out;
+}
+
+@keyframes pageLoad {
+  0% { transform: scaleX(0); }
+  50% { transform: scaleX(1); }
+  100% { transform: scaleX(0); opacity: 0; }
+}
+
+/* Микро-интерактивности */
+[data-tooltip] {
+  position: relative;
+}
+
+[data-tooltip]::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  background: var(--primary-dark);
+  color: white;
+  padding: 0.3rem 0.6rem;
+  border-radius: 4px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+[data-tooltip]:hover::after {
+  opacity: 1;
+}
+
+/* Стили для результатов страницы */
+.page-result {
+  background-color: rgba(129, 199, 132, 0.1);
+  border-radius: var(--border-radius);
+  padding: 1rem;
+  margin: 1rem 0;
+  border: 1px solid rgba(129, 199, 132, 0.3);
+}
+
+.page-result .result-chart {
+  height: 15px;
+  margin: 0.5rem 0;
+}
+
+/* Стиль для неотвеченных вопросов */
+.not-answered {
+  border: 1px dashed #ff9800 !important;
+}
+
+/* ==================== */
+/* Мобильная адаптация */
+/* ==================== */
+
+@media (max-width: 1024px) {
+  /* Промежуточные размеры (планшеты) */
+  html {
+    font-size: 15px;
+  }
+  
+  .plant-gallery {
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  }
+}
+
+@media (max-width: 768px) {
+  /* Основные мобильные стили */
+  html {
+    font-size: 14px;
+  }
+  
+  body {
+    padding-top: 56px;
+  }
+
+  #hero, .plant-block, .quiz-block {
+    margin: 1rem auto;
+    padding: 1.5rem;
+  }
+
+  .plant-content {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .nav-container {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    justify-content: center;
+    padding: 0.5rem;
+  }
+
+  #top-nav a {
+    padding: 0.5rem 0.8rem;
+    font-size: 0.9rem;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .plant-gallery {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  
+  .plant-card img {
+    height: 160px;
+  }
+  
+  .plant-info h2 {
+    font-size: 1.6rem;
+  }
+  
+  .quiz-navigation {
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .nav-button, .check-page {
+    width: 100%;
+    margin: 0.25rem 0 !important;
+  }
+  
+  .question {
+    padding: 0.8rem;
+  }
+  
+  label {
+    padding: 0.7rem;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Маленькие экраны */
+  body {
+    padding-top: 52px;
+  }
+
+  #hero, .plant-block, .quiz-block {
+    border-radius: 12px;
+    margin: 0.5rem 0;
+    width: 100%;
+    padding: 1.2rem;
+  }
+  
+  #hero h1 {
+    font-size: 1.8rem;
+  }
+  
+  .plant-card button {
+    padding: 0.7rem;
+    font-size: 0.9rem;
+  }
+  
+  .plant-info h2 {
+    font-size: 1.5rem;
+  }
+  
+  .plant-info h3 {
+    font-size: 1.2rem;
+  }
+  
+  .quiz-block h2 {
+    font-size: 1.4rem;
+  }
+  
+  .dot {
+    width: 10px;
+    height: 10px;
+  }
+}
+
+@media (max-width: 768px) and (orientation: landscape) {
+  /* Горизонтальная ориентация на мобильных */
+  .plant-gallery {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .plant-card img {
+    height: 120px;
+  }
+  
+  #top-nav a {
+    font-size: 0.8rem;
+    padding: 0.3rem 0.5rem;
+  }
+  
+  body {
+    padding-top: 48px;
+  }
+}
+
+/* Улучшения для touch-устройств */
+@media (hover: none) {
+  button:hover, #top-nav a:hover, .plant-card:hover {
+    transform: none !important;
+  }
+  
+  .plant-card:hover img {
+    transform: none !important;
+  }
+}
+/* Блок с описанием сайта */
+.intro-block {
+  width: 100%;
+  padding: 3rem 1rem;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+  color: white;
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.intro-content {
+  max-width: 800px;
+  margin: 0 auto;
+}
+
+.intro-block h1 {
+  font-size: 2.2rem;
+  margin-bottom: 1.5rem;
+  color: var(--white);
+}
+
+.intro-block p {
+  font-size: 1.1rem;
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.intro-features {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 2rem;
+  margin: 2rem 0;
+}
+
+.feature {
+  flex: 1;
+  min-width: 200px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(5px);
+  padding: 1.5rem;
+  border-radius: var(--border-radius);
+  transition: var(--transition);
+}
+
+.feature:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.25);
+}
+
+.feature span {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+.explore-button {
+  background-color: var(--accent-light);
+  color: var(--primary-dark);
+  font-weight: 600;
+  padding: 0.8rem 2rem;
+  font-size: 1.1rem;
+  border: none;
+  border-radius: var(--button-radius);
+  cursor: pointer;
+  transition: var(--transition);
+  margin-top: 1rem;
+}
+
+.explore-button:hover {
+  background-color: var(--white);
+  transform: translateY(-3px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Адаптация для мобильных */
+@media (max-width: 768px) {
+  .intro-block {
+    padding: 2rem 1rem;
+    padding-top: 70px;
+  }
+  
+  .intro-block h1 {
+    font-size: 1.8rem;
+  }
+  
+  .intro-features {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  .feature {
+    min-width: 100%;
+  }
+}
+  </style>
+  
+</head>
+<body>
+    <section id="site-intro" class="intro-block">
+  <div class="intro-content">
+    <h1>Добро пожаловать на Ботаническую станцию!</h1>
+    <p>Здесь вы найдёте подробную информацию о растениях: можжевельнике, вербейнике и иве. Узнаете об их особенностях, уходе и экологическом значении.</p>
+    <div class="intro-features">
+      <div class="feature">
+        <span>🌿</span>
+        <p>Подробные описания растений</p>
+      </div>
+      <div class="feature">
+        <span>📚</span>
+        <p>Практические советы по уходу</p>
+      </div>
+      <div class="feature">
+        <span>✅</span>
+        <p>Интерактивный тест для проверки знаний</p>
+      </div>
+    </div>
+    <button onclick="location.href='#hero'" class="explore-button">Исследовать растения</button>
+  </div>
+</section>
+    <nav id="top-nav">
+  <div class="nav-container">
+    <a href="#">Главная</a>
+    <a href="#kolius">Можжевельник</a>
+    <a href="#tsinerariya">Вербейник</a>
+    <a href="#ageratum">Ива</a>
+    <a href="#quiz">Тест</a>
+  </div>
+</nav>
+
+  <!-- Hero Block -->
+<header id="hero">
+    <div class="plant-gallery">
+    <div class="plant-card">
+      <img src="https://cdn.pixabay.com/photo/2015/03/12/07/51/juniper-669793_1280.jpg" alt="Можжевельник">
+      <button onclick="location.href='#kolius'">Можжевельник</button>
+      <button class="test-button" data-page="2">Проверь себя</button>
+    </div>
+    <div class="plant-card">
+      <img src="https://cdn.pixabay.com/photo/2021/06/26/18/58/yellow-loosestrife-6366945_1280.jpg" alt="Вербейник">
+      <button onclick="location.href='#tsinerariya'">Вербейник</button>
+      <button class="test-button" data-page="1">Проверь себя</button>
+    </div>
+    <div class="plant-card">
+      <img src="https://cdn.pixabay.com/photo/2018/04/23/10/32/weeping-willows-3343799_1280.jpg" alt="Ива">
+      <button onclick="location.href='#ageratum'">Ива</button>
+      <button class="test-button" data-page="3">Проверь себя</button>
+    </div>
+  </div>
+</header>
+
+  <!-- Block 2: Можжевельник -->
+  <section id="kolius" class="plant-block">
+    <img src="https://cdn.pixabay.com/photo/2022/12/16/18/04/juniper-7660298_1280.jpg" alt="Можжевельник">
+    <div>
+      <h2>Можжевельник</h2>
+      <p>Можжевельник — это вечнозеленый хвойный кустарник или дерево. В зависимости от вида, высота может варьироваться от 0,5 до 20 и более метров. Хвоя бывает двух типов: игольчатая — длинная, острая и жесткая, а также чешуйчатая — мелкая и плотно прилегающая к веткам. Цвет хвои — от ярко-зеленого до серо-голубого и сизого оттенка.</p>
+      <p>Плоды — так называемые шишкоягоды, внешне напоминающие ягоды, они имеют округлую форму и покрыты восковым налетом. В зависимости от зрелости, ягоды меняют цвет с зеленого до темно-синего или почти черного.
+Стволы и ветви можжевельника часто искривленные, кора — тонкая, серая, в старых экземплярах может трескаться и отслаиваться.</p>
+      <h3>Уход:</h3>
+      <ul>
+        <li>☀️ предпочитает яркий солнечный свет, тень переносит плохо, особенно в первые годы роста;</li>
+        <li>🌱 предпочитает плодородную, нейтральную или слабокислую почву;</li>
+        <li>💧 полив умеренный, не любит переувлажнения;</li>
+        <li>✂️ при необходимости формировать крону, проводить санитарную обрезку;</li>
+        <li>❄️ очень морозоустойчив, может выдерживать температуры до -30°С и ниже.</li>
+      </ul>
+      <h3>Экологическое значение:</h3>
+      <p>Корни укрепляют почву, предотвращая эрозию, особенно на склонах и в засушливых районах.
+Хвоя и смола растения обладают антисептическими свойствами, защищая окружающую среду от некоторых патогенов.</p>
+      <h3>Интересные факты:</h3>
+      <p>Ягоды можжевельника используют как пряность, а также в народной медицине для лечения дыхательных и пищеварительных проблем.</p>
+    </div>
+  </section>
+
+  <!-- Block 3: Вербейник -->
+  <section id="tsinerariya" class="plant-block">
+    <img src="https://cdn.pixabay.com/photo/2021/06/21/17/17/loosestrife-6354201_1280.jpg" alt="Вербейник">
+    <div>
+      <h2>Вербейник</h2>
+      <p>Вербейник — это воплощение природной стройности и простоты, в которой скрыта изысканная красота.
+Это растение с прямыми или стелющимися стеблями, густо покрытыми зелёными листьями. Цветки небольшие, чаще всего жёлтые, с пятью лепестками, собраны в соцветия или расположены одиночно.</p>
+      <p>Листья овальной или ланцетной формы, супротивные или мутовчатые. В зависимости от вида может образовывать плотный ковёр или вертикальные кустики.</p>
+      <h3>Уход:</h3>
+      <ul>
+        <li>☀️ любит солнечные места, но выносит полутень;</li>
+        <li>🌱 предпочитает рыхлую, влажную почву, хорошо растёт на суглинках;</li>
+        <li>💧 влаголюбив, особенно в засушливый период, не выносит длительной засухи;</li>
+        <li>✂️ весной удаляют сухие стебли;</li>
+        <li>❄️ морозоустойчив.</li>
+      </ul>
+      <h3>Экологическое значение:</h3>
+      <p>Стелющиеся виды отлично закрепляют почву, особенно на склонах и берегах водоёмов.
+Некоторые виды могут указывать на уровень увлажнённости почвы.</p>
+      <h3>Интересные факты:</h3>
+            <p>🏛 Имя “вербейник” связано не с вербой, как может показаться, а с латинским названием рода Lysimachia, которое, по легенде, произошло от имени древнегреческого правителя Лисимаха, якобы использовавшего растение для успокоения разъярённых быков.</p>
+    </div>
+  </section>
+
+  <!-- Block 4: Ива -->
+  <section id="ageratum" class="plant-block">
+    <img src="https://cdn.pixabay.com/photo/2014/07/03/17/23/weeping-willow-383098_1280.jpg" alt="Ива">
+    <div>
+      <h2>Ива</h2>
+      <p>Ива — это листопадное дерево или кустарник из семейства ивовых, известное своей гибкостью, пластичностью и изящной формой. Её побеги тонкие, длинные и поникающие, часто свисают дугообразно, придавая кроне характерную плакучую или раскидистую форму.</p>
+      <p>Листья у ивы простые, удлинённые с острым концом и мелкопильчатым краем. Они располагаются поочерёдно, имеют светло-зелёную или сизоватую окраску, а с нижней стороны часто покрыты мягким опушением. Весной до распускания листьев ива образует серёжки — продолговатые соцветия, состоящие из мелких, раздельнополых цветков.</p>
+      <h3>Уход:</h3>
+      <ul>
+        <li>☀️ светолюбива, но переносит полутень, чем больше света — тем гуще и красивее крона;</li>
+        <li>🌱 предпочитает плодородную, влажную, но хорошо дренированную почву;</li>
+        <li>💧 молодые деревья поливают регулярно, особенно в жару, взрослая ива — более устойчива, но в засуху также нуждается в увлажнении;</li>
+        <li>✂️ рекомендуется формирующая обрезка ранней весной — это придаст кроне красивую форму и оздоровит дерево;</li>
+        <li>❄️ зимостойка.</li>
+      </ul>
+      <h3>Экологическое значение:</h3>
+      <p>Иву называют "водяным деревом" — её корни очищают воду и укрепляют берега.
+Весной ива — важный медонос, один из первых источников нектара для пчёл.</p>
+            <h3>Интересные факты:</h3>
+      <p>🌿 Кора ивы содержит салицин — природный аналог аспирина.</p>
+    </div>
+  </section>
+
+  <!-- Block 5: Квиз -->
+   <section id="quiz" class="quiz-block">
+    <h2>Быстрый тест по пройденному материалу</h2>
+    <p id="quiz-progress" style="text-align:center; font-weight:bold; margin-bottom:1rem;">
+      Страница 1/3 | Пройдено 0 из 5 вопросов
+    </p>
+    
+    <div class="page-indicator">
+      <span class="dot active" data-page="1"></span>
+      <span class="dot" data-page="2"></span>
+      <span class="dot" data-page="3"></span>
+    </div>
+    
+    <form id="quiz-form">
+      <div id="quiz-pages">
+        <!-- Страница 1: Вербейник -->
+        <div class="quiz-page active" data-page="1">
+            
+          <h3>Вербейник</h3>
+          
+          <div class="question">
+            <p><b> Что обозначает название "Вербейник"?</b></p>
+            <label><input type="radio" name="q1" value="wrong" /> 1) Происходит от слова "верба"</label>
+            <label><input type="radio" name="q1" value="correct" /> 2) Происходит от имени древнегреческого правителя</label>
+            <label><input type="radio" name="q1" value="wrong" /> 3) Обозначает растение, растущее у воды</label>
+            <label><input type="radio" name="q1" value="wrong" /> 4) Это народное название ромашки</label>
+          </div>
+
+          <div class="question">
+            <p><b> Соотнеси условия ухода с верными характеристиками (выбери правильную комбинацию)</b></p>
+            <p>A. Освещение, B. Почва, C. Уход</p>
+            <p>1. Предпочитает рыхлую, влажную</p>
+            <p>2. Любит солнце, но переносит полутень</p>
+            <p>3. Весной обрезают сухие части</p>
+            <label><input type="radio" name="q2" value="correct" /> A2 B1 C3</label>
+            <label><input type="radio" name="q2" value="wrong" /> A1 B3 C2</label>
+            <label><input type="radio" name="q2" value="wrong" /> A3 B2 C1</label>
+            <label><input type="radio" name="q2" value="wrong" /> A2 B3 C1</label>
+          </div>
+
+          <div class="question">
+            <p><b> Верно или неверно
+утверждение: вербейник — это растение с крупными цветками и ланцетными листьями.</b></p>
+            <label><input type="radio" name="q3" value="wrong" /> Верно</label>
+            <label><input type="radio" name="q3" value="correct" /> Неверно</label>
+          </div>
+
+          <div class="question">
+            <p><b> Найди лишнее:
+выбери пункт, который НЕ относится к уходу за вербейником:</b></p>
+            <label><input type="radio" name="q4" value="wrong" /> 1) Весной удаляют сухие стебли</label>
+            <label><input type="radio" name="q4" value="wrong" /> 2) Предпочитает влажную, рыхлую почву</label>
+            <label><input type="radio" name="q4" value="correct" /> 3) Растение нуждается в регулярной подкормке минеральными удобрениями</label>
+            <label><input type="radio" name="q4" value="wrong" /> 4) Морозоустойчивое</label>
+          </div>
+
+          <div class="question">
+            <p><b> Допиши предложение:
+cтелющиеся виды вербейника особенно полезны, потому что...</b></p>
+            <label><input type="radio" name="q5" value="wrong" /> 1) украшают огороды своими плодами</label>
+            <label><input type="radio" name="q5" value="correct" /> 2) укрепляют почву на склонах и берегах водоёмов</label>
+            <label><input type="radio" name="q5" value="wrong" /> 3) защищают деревья от вредителей</label>
+            <label><input type="radio" name="q5" value="wrong" /> 4) быстро высыхают на солнце</label>
+          </div>
+
+          <div class="quiz-navigation">
+            <button type="button" class="nav-button next-page">Далее →</button>
+          </div>
+        </div>
+
+        <!-- Страница 2: Можжевельник -->
+        <div class="quiz-page" data-page="2">
+          <h3>Можжевельник</h3>
+          
+          <div class="question">
+            <p><b> Какие виды хвои бывают у можжевельника?</b></p>
+            <label><input type="radio" name="q6" value="wrong" /> 1) Только игольчатая</label>
+            <label><input type="radio" name="q6" value="correct" /> 2) Игольчатая и чешуйчатая</label>
+            <label><input type="radio" name="q6" value="wrong" /> 3) Мягкая и липкая</label>
+            <label><input type="radio" name="q6" value="wrong" /> 4) Круглая и лопастная</label>
+          </div>
+
+          <div class="question">
+            <p><b> Соотнеси характеристику ухода с её описанием (выбери правильную комбинацию):</b></p>
+            <p>A. Свет, B. Полив, C. Температура</p>
+            <p>1. Умеренный, без переувлажнения</p>
+            <p>2. Предпочитает яркий, в тени плохо растёт</p>
+            <p>3. Выдерживает до –30 °C и ниже</p>
+            <label><input type="radio" name="q7" value="correct" /> A2 B1 C3</label>
+            <label><input type="radio" name="q7" value="wrong" /> A3 B1 C2</label>
+            <label><input type="radio" name="q7" value="wrong" /> A2 B3 C1</label>
+            <label><input type="radio" name="q7" value="wrong" /> A1 B2 C3</label>
+          </div>
+
+          <div class="question">
+            <p><b> Утверждение: плоды можжевельника — это настоящие ягоды, сладкие на вкус.</b></p>
+            <label><input type="radio" name="q8" value="correct" /> Неверно</label>
+            <label><input type="radio" name="q8" value="wrong" /> Верно</label>
+          </div>
+
+          <div class="question">
+            <p><b> Что НЕ относится к описанию можжевельника?</b></p>
+            <label><input type="radio" name="q9" value="wrong" /> 1) Обладает антисептическими свойствами</label>
+            <label><input type="radio" name="q9" value="correct" /> 2) Предпочитает тень и влагу</label>
+            <label><input type="radio" name="q9" value="wrong" /> 3) Хорошо переносит морозы</label>
+            <label><input type="radio" name="q9" value="wrong" /> 4) Используется в народной медицине</label>
+          </div>
+
+          <div class="question">
+            <p><b> Корни можжевельника особенно полезны, потому что...</b></p>
+            <label><input type="radio" name="q10" value="wrong" /> 1) обладают сладким вкусом</label>
+            <label><input type="radio" name="q10" value="wrong" /> 2) могут впитывать соль</label>
+            <label><input type="radio" name="q10" value="correct" /> 3) укрепляют почву и предотвращают эрозию</label>
+            <label><input type="radio" name="q10" value="wrong" /> 4) цветут в течение всего года</label>
+          </div>
+
+          <div class="quiz-navigation">
+            <button type="button" class="nav-button prev-page">← Назад</button>
+            <button type="button" class="nav-button next-page">Далее →</button>
+          </div>
+        </div>
+
+        <!-- Страница 3: Ива -->
+        <div class="quiz-page" data-page="3">
+          <h3>Ива</h3>
+          
+          <div class="question">
+            <p><b> Чем особенно ценна ива для пчёл весной?</b></p>
+            <label><input type="radio" name="q11" value="wrong" /> 1) Её кора выделяет сладкий сок</label>
+            <label><input type="radio" name="q11" value="correct" /> 2) Образует серёжки — ранний источник нектара</label>
+            <label><input type="radio" name="q11" value="wrong" /> 3) Привлекает насекомых своим запахом</label>
+            <label><input type="radio" name="q11" value="wrong" /> 4) Цветёт дольше всех других деревьев</label>
+          </div>
+
+          <div class="question">
+            <p><b> Соотнеси характеристику с её описанием (выбери правильную комбинацию):</b></p>
+            <p>A. Побеги, B. Цветение, C. Листья</p>
+            <p>1. Серёжки с раздельнополыми цветками</p>
+            <p>2. Тонкие, длинные, дугообразно поникают</p>
+            <p>3. Удлинённые, с острым концом и опушением снизу</p>
+            <label><input type="radio" name="q12" value="correct" /> A2 B1 C3</label>
+            <label><input type="radio" name="q12" value="wrong" /> A3 B1 C2</label>
+            <label><input type="radio" name="q12" value="wrong" /> A2 B3 C1</label>
+            <label><input type="radio" name="q12" value="wrong" /> A1 B2 C3</label>
+          </div>
+
+          <div class="question">
+            <p><b> Верно или неверно: ива не нуждается в формирующей обрезке, так как растёт сама по себе.</b></p>
+            <label><input type="radio" name="q13" value="correct" /> Неверно</label>
+            <label><input type="radio" name="q13" value="wrong" /> Верно</label>
+          </div>
+
+          <div class="question">
+            <p><b> Что НЕ относится к экологическим функциям ивы?</b></p>
+            <label><input type="radio" name="q14" value="wrong" /> 1) Укрепляет берега</label>
+            <label><input type="radio" name="q14" value="wrong" /> 2) Очищает воду</label>
+            <label><input type="radio" name="q14" value="correct" /> 3) Повышает кислотность почвы</label>
+            <label><input type="radio" name="q14" value="wrong" /> 4)  Даёт ранний нектар для пчёл</label>
+          </div>
+
+          <div class="question">
+            <p><b> Кора ивы содержит салицин — вещество, которое...</b></p>
+            <label><input type="radio" name="q15" value="wrong" /> 1) придаёт дереву аромат</label>
+            <label><input type="radio" name="q15" value="wrong" /> 2) пушистость</label>
+            <label><input type="radio" name="q15" value="correct" /> 3) защищает от насекомых</label>
+            <label><input type="radio" name="q15" value="wrong" /> 4) окрашивает листья осенью</label>
+          </div>
+
+          <div class="quiz-navigation">
+            <button type="button" class="nav-button prev-page">← Назад</button>
+            <button type="submit" class="nav-button">Проверить ответы</button>
+          </div>
+        </div>
+      </div>
+    </form>
+
+    <div id="quiz-result" style="display:none;"></div>
+  </section>
+
+  <script>
+ document.addEventListener('DOMContentLoaded', () => {
+  // Конфигурация приложения
+  const config = {
+    quizPages: 3,
+    questionsPerPage: 5,
+    animations: true,
+    mobileBreakpoint: 768
+  };
+
+  class SimpleQuiz {
+    constructor() {
+      this.currentPage = 1;
+      this.userAnswers = {};
+      
+      this.initElements();
+      this.initEventListeners();
+      this.setupAnimations();
+      this.setupTestButtons();
+      this.updateNavigation();
+      this.updateProgress();
+    }
+
+    // Инициализация DOM элементов
+    initElements() {
+      this.elements = {
+        quizForm: document.getElementById('quiz-form'),
+        quizResult: document.getElementById('quiz-result'),
+        quizProgress: document.getElementById('quiz-progress'),
+        dots: document.querySelectorAll('.dot'),
+        nav: document.getElementById('top-nav'),
+        animatedElements: document.querySelectorAll('.plant-block, #hero, .plant-card'),
+        testButtons: document.querySelectorAll('.test-button')
+      };
+    }
+
+    // Настройка обработчиков событий для кнопок "Проверь себя"
+    setupTestButtons() {
+      this.elements.testButtons.forEach(button => {
+        button.addEventListener('click', (e) => {
+          e.preventDefault();
+          const page = parseInt(button.dataset.page);
+          this.switchToQuizPage(page);
+        });
+      });
+    }
+
+    // Переход на страницу теста и прокрутка к нему
+    switchToQuizPage(pageNumber) {
+      // Прокручиваем к тесту
+      document.getElementById('quiz').scrollIntoView({
+        behavior: 'smooth'
+      });
+      
+      // Переключаем на нужную страницу теста
+      this.switchPage(pageNumber);
+    }
+
+    // Настройка обработчиков событий
+    initEventListeners() {
+      // Обработка кнопки "Далее"
+      document.addEventListener('click', (e) => {
+        if (e.target.classList.contains('next-page')) {
+          this.handleNext();
+        } else if (e.target.classList.contains('prev-page')) {
+          this.handlePrev();
+        } else if (e.target.classList.contains('check-page')) {
+          this.checkCurrentPage();
+        } else if (e.target.classList.contains('retry-btn')) {
+          this.resetQuiz();
+        }
+      });
+
+      // Отслеживание изменений ответов
+      this.elements.quizForm.addEventListener('change', (e) => {
+        if (e.target.matches('input[type="radio"]')) {
+          this.userAnswers[e.target.name] = e.target.value;
+          this.updateProgress();
+        }
+      });
+
+      // Обработка кликов по индикаторам страниц
+      this.elements.dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+          const page = parseInt(dot.dataset.page);
+          this.switchPage(page);
+        });
+      });
+    }
+
+    // Обработка нажатия кнопки "Далее"
+    handleNext() {
+      if (this.currentPage < config.quizPages) {
+        this.switchPage(this.currentPage + 1);
+      }
+    }
+
+    // Обработка нажатия кнопки "Назад"
+    handlePrev() {
+      if (this.currentPage > 1) {
+        this.switchPage(this.currentPage - 1);
+      }
+    }
+
+    // Проверка ответов на текущей странице
+    checkCurrentPage() {
+      const { startQ, endQ } = this.getCurrentPageQuestions();
+      let answeredCount = 0;
+      let correctCount = 0;
+
+      // Сначала сбрасываем все подсветки
+      document.querySelectorAll('label').forEach(label => {
+        label.classList.remove('correct-answer', 'incorrect-answer', 'not-answered');
+      });
+
+      // Проверяем ответы и подсвечиваем
+      for (let i = startQ; i <= endQ; i++) {
+        const questionName = `q${i}`;
+        const selected = document.querySelector(`input[name="${questionName}"]:checked`);
+        
+        if (selected) {
+          answeredCount++;
+          if (selected.value === 'correct') correctCount++;
+          
+          const label = selected.parentElement;
+          label.classList.add(selected.value === 'correct' ? 'correct-answer' : 'incorrect-answer');
+        } else {
+          // Подсвечиваем вопрос как неотвеченный
+          const question = document.querySelector(`input[name="${questionName}"]`).closest('.question');
+          question.classList.add('not-answered');
+        }
+      }
+
+      // Показываем результат для текущей страницы
+      const percentage = Math.round((correctCount / config.questionsPerPage) * 100);
+      const pageResult = document.querySelector(`.quiz-page[data-page="${this.currentPage}"] .page-result`);
+      
+      if (!pageResult) {
+        const resultDiv = document.createElement('div');
+        resultDiv.className = 'page-result';
+        resultDiv.innerHTML = `
+          <h4>Результаты этой страницы:</h4>
+          <p>Правильных ответов: <strong>${correctCount}/${config.questionsPerPage}</strong> (${percentage}%)</p>
+          <div class="result-chart">
+            <div class="chart-fill" style="width: ${percentage}%"></div>
+          </div>
+          <p>${this.getResultMessage(percentage)}</p>
+        `;
+        
+        const quizPage = document.querySelector(`.quiz-page[data-page="${this.currentPage}"]`);
+        quizPage.insertBefore(resultDiv, quizPage.querySelector('.quiz-navigation'));
+      } else {
+        pageResult.innerHTML = `
+          <h4>Результаты этой страницы:</h4>
+          <p>Правильных ответов: <strong>${correctCount}/${config.questionsPerPage}</strong> (${percentage}%)</p>
+          <div class="result-chart">
+            <div class="chart-fill" style="width: ${percentage}%"></div>
+          </div>
+          <p>${this.getResultMessage(percentage)}</p>
+        `;
+      }
+
+      // Прокручиваем к результатам
+      document.querySelector(`.quiz-page[data-page="${this.currentPage}"] .page-result`).scrollIntoView({
+        behavior: 'smooth',
+        block: 'nearest'
+      });
+    }
+
+    // Переключение между страницами
+    switchPage(newPage) {
+      if (newPage < 1 || newPage > config.quizPages) return;
+
+      const currentPageElem = document.querySelector(`.quiz-page[data-page="${this.currentPage}"]`);
+      const newPageElem = document.querySelector(`.quiz-page[data-page="${newPage}"]`);
+      
+      currentPageElem.classList.remove('active');
+      newPageElem.classList.add('active');
+      this.currentPage = newPage;
+      
+      this.updateNavigation();
+      this.updateProgress();
+      this.updateDots();
+    }
+
+    // Обновление навигационных кнопок
+    updateNavigation() {
+      // Удаляем все кнопки навигации
+      document.querySelectorAll('.quiz-navigation').forEach(nav => {
+        nav.innerHTML = '';
+      });
+      
+      const currentNav = document.querySelector(`.quiz-page[data-page="${this.currentPage}"] .quiz-navigation`);
+      
+      // Добавляем кнопку "Назад" если это не первая страница
+      if (this.currentPage > 1) {
+        const prevButton = document.createElement('button');
+        prevButton.type = 'button';
+        prevButton.className = 'nav-button prev-page';
+        prevButton.textContent = '← Назад';
+        currentNav.appendChild(prevButton);
+      }
+      
+      // Добавляем кнопку "Проверить эту страницу"
+      const checkButton = document.createElement('button');
+      checkButton.type = 'button';
+      checkButton.className = 'nav-button check-page';
+      checkButton.textContent = 'Проверить ответы';
+      currentNav.appendChild(checkButton);
+      
+      // Добавляем кнопку "Далее" если это не последняя страница
+      if (this.currentPage < config.quizPages) {
+        const nextButton = document.createElement('button');
+        nextButton.type = 'button';
+        nextButton.className = 'nav-button next-page';
+        nextButton.textContent = 'Далее →';
+        currentNav.appendChild(nextButton);
+      }
+    }
+
+    // Обновление индикатора прогресса
+    updateProgress() {
+      const answered = this.getAnsweredCount();
+      this.elements.quizProgress.textContent = 
+        `Страница ${this.currentPage}/${config.quizPages} | Ответов: ${answered}/${config.questionsPerPage}`;
+    }
+
+    // Обновление точек-индикаторов страниц
+    updateDots() {
+      this.elements.dots.forEach(dot => {
+        dot.classList.toggle('active', parseInt(dot.dataset.page) === this.currentPage);
+      });
+    }
+
+    // Сброс теста
+    resetQuiz() {
+      this.userAnswers = {};
+      
+      // Сбрасываем выбранные ответы
+      document.querySelectorAll('input[type="radio"]').forEach(input => {
+        input.checked = false;
+      });
+      
+      // Сбрасываем подсветку
+      document.querySelectorAll('label').forEach(label => {
+        label.classList.remove('correct-answer', 'incorrect-answer');
+      });
+      
+      // Удаляем результаты
+      document.querySelectorAll('.page-result').forEach(el => el.remove());
+      
+      // Возвращаемся на первую страницу
+      this.switchPage(1);
+    }
+
+    // ========= ВСПОМОГАТЕЛЬНЫЕ МЕТОДЫ =========
+
+    // Получение диапазона вопросов для текущей страницы
+    getCurrentPageQuestions() {
+      const startQ = (this.currentPage - 1) * config.questionsPerPage + 1;
+      const endQ = this.currentPage * config.questionsPerPage;
+      return { startQ, endQ };
+    }
+
+    // Подсчет количества отвеченных вопросов на текущей странице
+    getAnsweredCount() {
+      const { startQ, endQ } = this.getCurrentPageQuestions();
+      let count = 0;
+      
+      for (let i = startQ; i <= endQ; i++) {
+        if (this.userAnswers[`q${i}`]) {
+          count++;
+        }
+      }
+      
+      return count;
+    }
+
+    // Получение текстового сообщения по результатам
+    getResultMessage(percentage) {
+      if (percentage >= 90) return 'Отлично! Вы отлично знаете материал! 🌿';
+      if (percentage >= 70) return 'Хороший результат! Почти всё верно! 👍';
+      if (percentage >= 50) return 'Неплохо, но есть куда расти! 🌱';
+      return 'Попробуйте изучить материалы ещё раз! 📚';
+    }
+
+    // Настройка анимаций
+    setupAnimations() {
+      if (!config.animations) return;
+
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1 });
+
+      this.elements.animatedElements.forEach(el => observer.observe(el));
+    }
+  }
+document.querySelector('.explore-button').addEventListener('click', (e) => {
+  e.preventDefault();
+  document.getElementById('hero').scrollIntoView({ 
+    behavior: 'smooth' 
+  });
+});
+  // Запуск приложения
+  new SimpleQuiz();
+});
+  </script>
+</body>
+</html>
